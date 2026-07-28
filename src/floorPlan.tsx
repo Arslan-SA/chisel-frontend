@@ -233,7 +233,7 @@ export default function FloorplanViewer({ projectId, projectName }: { projectId?
 
   // ---------- Demo fallback data ----------
 
-  const DEMO_PROJECT = getProjectData(projectId || "2");
+  const DEMO_PROJECT = getProjectData(projectId || "2") || getProjectData("1");
 
   // ---------- API fetch ----------
 

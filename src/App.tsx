@@ -8,7 +8,8 @@ import ProjectDetail from "./pages/ProjectDetail"
 import { AuthProvider, useAuth } from "./context/AuthContext"
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth()
+  const { user, isLoading } = useAuth()
+  if (isLoading) return null; // Wait until auth state is loaded
   return user ? <>{children}</> : <Navigate to="/signin" replace />
 }
 
@@ -19,27 +20,27 @@ function AppLayout() {
   return (
     <div className="min-h-screen bg-[#1A1714] text-[#F4EFE7]">
       {!isFloorplan && <Navbar />}
-<Routes>
-          <Route path="/" element={<Hero />} />
-          <Route path="/signin" element={<SignIn />} />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/project/:projectId"
-            element={
-              <ProtectedRoute>
-                <ProjectDetail />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="/floorplan" element={<FloorplanViewer />} />
-        </Routes>
+      <Routes>
+        <Route path="/" element={<Hero />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/project/:projectId"
+          element={
+            <ProtectedRoute>
+              <ProjectDetail />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/floorplan" element={<FloorplanViewer />} />
+      </Routes>
     </div>
   )
 }

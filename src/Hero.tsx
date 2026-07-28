@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom"
+import { useAuth } from "./context/AuthContext"
 import bg from "../assets/bg.png";
 
 export default function Hero() {
+  const { user } = useAuth()
+
   return (
     <section className="relative mb-1 flex min-h-screen items-center justify-center overflow-hidden px-6">
 
@@ -41,7 +44,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex justify-center">
-            <Link to="/signin">
+            <Link to={user ? "/dashboard" : "/signin"}>
               <button className="
                 bg-amber
                 px-10 py-4
@@ -54,7 +57,7 @@ export default function Hero() {
                 hover:bg-copper
                 hover:scale-105
               ">
-                Get Started
+                {user ? "Go to Dashboard" : "Get Started"}
               </button>
             </Link>
           </div>
