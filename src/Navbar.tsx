@@ -1,4 +1,9 @@
+import { Link } from "react-router-dom"
+import { useAuth } from "./context/AuthContext"
+
 export default function Navbar() {
+  const { user, logout } = useAuth()
+
   return (
     <nav
       className="
@@ -12,30 +17,32 @@ export default function Navbar() {
       <div className="mx-auto flex h-[67px] max-w-full items-center justify-between px-8">
         <div className="flex items-center gap-4">
           <div>
-            <h1
-              className="
-                font-display
-                text-3xl
-                font-bold
-                tracking-wide
-                text-ink
-              "
-            >
-              CHISEL
-            </h1>
+            <Link to="/">
+              <h1
+                className="
+                  font-display
+                  text-3xl
+                  font-bold
+                  tracking-wide
+                  text-ink
+                "
+              >
+                CHISEL
+              </h1>
+            </Link>
           </div>
         </div>
 
         <div className="hidden items-center gap-12 md:flex">
           {[
-            "Projects",
-            "Blueprints",
-            "Workers",
-            "Issues",
+            { label: "Projects", href: "/dashboard" },
+            { label: "Blueprints", href: "/floorplan" },
+            { label: "Workers", href: "#" },
+            { label: "Issues", href: "#" },
           ].map((item) => (
-            <a
-              key={item}
-              href="#"
+            <Link
+              key={item.label}
+              to={item.href}
               className="
                 relative
                 font-body
@@ -46,28 +53,53 @@ export default function Navbar() {
                 hover:text-amber
               "
             >
-              {item}
-            </a>
+              {item.label}
+            </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-4">
-          <button
-            className="
-              bg-amber
-              px-7 py-2
-              font-body
-              text-lg
-              font-semibold
-              text-paper
-              transition-all
-              duration-200
-              hover:bg-copper
-              hover:scale-105
-            "
-          >
-            Get Started
-          </button>
+          {user ? (
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber/20 font-bold text-amber">
+                  {user.name.charAt(0).toUpperCase()}
+                </div>
+                <span className="hidden text-sm font-medium text-ink md:block">{user.name}</span>
+              </div>
+              <button
+                onClick={logout}
+                className="
+                  rounded-lg border border-border
+                  px-4 py-1.5
+                  font-body text-sm font-medium text-faded
+                  transition-all duration-200
+                  hover:bg-panel hover:text-ink
+                "
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <Link to="/signin">
+              <button
+                className="
+                  bg-amber
+                  px-7 py-2
+                  font-body
+                  text-lg
+                  font-semibold
+                  text-paper
+                  transition-all
+                  duration-200
+                  hover:bg-copper
+                  hover:scale-105
+                "
+              >
+                Get Started
+              </button>
+            </Link>
+          )}
         </div>
       </div>
     </nav>
